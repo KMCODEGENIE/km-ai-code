@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>THE (K-M) AI CODE</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body style="display:block; overflow:auto; visibility:visible; opacity:1">
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">K-M AI Code</span>
+        <span class="brand-sub">V6.0 · Offline Mode</span>
+      </div>
+      <div class="topbar-actions">
+        <input type="text" id="cmdBar" class="cmd-bar" placeholder="type help / qs / g+ / execute" />
+        <button class="btn btn-ghost" id="btnRevert" title="Clear everything and start over">Revert to Start</button>
+        <button class="btn" id="btnAuto" title="Fill every step with defaults and jump to review">Full Auto Mode</button>
+        <button class="btn btn-ghost" id="btnUpdateLog" title="What's new">Update Log</button>
+        <button class="btn btn-ghost" id="btnSettings" title="Owner settings">⚙</button>
+      </div>
+    </header>
+
+    <div id="updateBanner" class="update-banner" hidden>
+      <span id="updateBannerText"></span>
+      <button class="btn btn-gold" id="btnUpdateGet">Get it</button>
+      <button class="btn btn-ghost" id="btnUpdateDismiss">Dismiss</button>
+    </div>
+
+    <div class="main-layout">
+      <nav class="step-rail" id="stepRail" aria-label="Wizard steps"></nav>
+      <main class="content" id="content"></main>
+    </div>
+
+    <section class="output-drawer" id="outputDrawer" hidden>
+      <h2><span class="tally" id="tally"></span>Generated Output</h2>
+      <div class="output-sub" id="outputSub"></div>
+      <div id="outputBody"></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <div class="modal">
+      <h3>Settings <span class="lock-badge">Owner Only</span></h3>
+      <div class="modal-row">
+        <span>AI Mode (creative fields)</span>
+        <div>
+          <span class="toggle disabled" id="aiModeToggle"></span>
+          <div class="coming-soon">Coming soon</div>
+        </div>
+      </div>
+      <div class="modal-row">
+        <span>Watermark lock</span>
+        <span class="lock-badge">Locked</span>
+      </div>
+      <div class="watermark-note">
+        Gold brand mark · bottom-right · 10% width · 80% opacity · drop shadow.
+        This is fixed by the brand rules and applied to every export automatically.
+      </div>
+      <div class="step-nav">
+        <button class="btn btn-gold" id="btnCloseSettings">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="helpModal" hidden>
+    <div class="modal">
+      <h3>Help Menu</h3>
+      <p style="font-size:13px;color:var(--text-dim);margin:0 0 12px;">Commands you can type into the bar at the top:</p>
+      <div id="helpCommandList"></div>
+      <p style="font-size:13px;color:var(--text-dim);margin:14px 0 0;">
+        Pick a studio from the menu, answer each step (optional ones can be
+        skipped), then Generate. Use Full Auto Mode for a one-click pass
+        with sensible defaults.
+      </p>
+      <div class="step-nav">
+        <button class="btn btn-gold" id="btnCloseHelp">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="updateLogModal" hidden>
+    <div class="modal">
+      <h3>Update Log</h3>
+      <div id="updateLogList"></div>
+      <div class="step-nav">
+        <button class="btn btn-gold" id="btnCloseUpdateLog">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="core/data.js"></script>
+  <script src="core/engine.js"></script>
+  
+
+
+
+
+
+<script src="core/viral-vault.js"></script>
+<script src="core/directives.js"></script>
+<script src="core/studio-modules.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
+
+
+
+
